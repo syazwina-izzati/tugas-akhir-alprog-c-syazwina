@@ -3,13 +3,9 @@
 #include <stdbool.h>
 #include <ctype.h>
 
-#define MAX_DATA 30
-int jumlahBenang = 0;
+#define MAX_DATA 20
+int jumlahBenang = 6; // boleh dijumlahBenang = 0 / direset kalau mau menambahkan benang secara manual
 bool isRunning = true;
-
-// tugas
-// cb demo klo ada benangnya udh
-// sorting knp klo pake selectionn sort??
 
 
 // STRUCT
@@ -20,93 +16,173 @@ struct Benang {
     char dipakaiDonasikan;   // p = pakai | d = donasi
 };
 
-struct Benang daftar[MAX_DATA];
+struct Benang daftar[MAX_DATA] = {
+    {"milk cotton", 100, 5, 'p'},
+    {"akrilik", 250, 3, 'p'},
+    {"wool", 150, 8, 'd'},
+    {"chenile", 300, 6, 'p'},
+    {"milk cotton", 40, 4, 'p'},
+    {"wool", 200, 2, 'd'}
+};
 
 // FUNGSI
 
-void kembaliKeluar(){
+
+int inputHandleErrorInt();
+
+void kembaliKeluar() {
     int pilihan;
     printf("\n1. Kembali ke menu\n2. Keluar dari program\nPilih: ");
-    scanf("%d", &pilihan);
+    pilihan = inputHandleErrorInt();
+
     while (pilihan != 1 && pilihan != 2) {
-        while (getchar() != '\n');
         printf("Tidak valid, pilih 1 atau 2: ");
-        scanf("%d", &pilihan);
-        if (pilihan == 2) {
+        pilihan = inputHandleErrorInt();
+    }
+
+    if (pilihan == 2) {
         printf("Terima kasih, sampai jumpa!\n");
         isRunning = false;
-        }
     }
- 
 }
 void tampilkanMenuUtama(){
     printf("\n===== Selamat Datang di StashYarn =====\n");
     printf("Ada yang bisa kami bantu?\n");
     printf("==========================================\n");
-    printf("1. Kelola Benangku\n");
-    printf("2. Kalkulator Kebutuhan Benang Projectku\n");
+    printf("1. Tambahkan Benang yang Ingin Di Kelola\n");
+    printf("2. Kebutuhan Benang Projectku\n");
     printf("3. Rekomendasi Project Rajut\n");
-    printf("4. Sorting Benangku\n");
-    printf("5. Cari Benangku\n");
+    printf("4. Sorting Ply Benang\n");
+    printf("5. Cari Jenis Benang\n");
     printf("6. Keluar\n");
 }
 
 int inputHandleErrorInt(){
-    int angka;
+    int angka = 0; 
+    char cek;      
+
+    // handle iput enter dan spasi
+
+    while ((cek = getchar()) == '\n' || cek == ' ') {
+        if (cek == ' ') {
+            while (getchar() != '\n'); 
+        }
+        printf("Angka tidak valid (tidak boleh spasi/kosong)!\n");
+        printf("Masukkan angka yang valid: ");
+    }
+    ungetc(cek, stdin); 
+
+
     scanf("%d", &angka);
     if (angka >= 1 && angka <= 900){
+        while (getchar() != '\n'); 
         return angka;
     }
 
-    while (angka != 1) {
+    while (1) { 
         while (getchar() != '\n');
         printf("Angka tidak valid!\n");
         printf("Masukkan angka yang valid: ");
+
+        while ((cek = getchar()) == '\n' || cek == ' ') {
+            if (cek == ' ') {
+                while (getchar() != '\n');
+            }
+            printf("Angka tidak valid (tidak boleh spasi/kosong)!\n");
+            printf("Masukkan angka yang valid: ");
+        }
+        ungetc(cek, stdin);
+
         scanf("%d", &angka);
         if (angka >= 1 && angka <= 900){
+            while (getchar() != '\n');
             return angka;
         }
-    } 
-    
+    }
 }
 
 char inputHandleErrorChar(){
     char pakaiDonasi;
-    scanf(" %c", &pakaiDonasi);
-    if (pakaiDonasi == 'p' || pakaiDonasi == 'd'){
-        return pakaiDonasi;
-    }
-    while (pakaiDonasi != 'p' && pakaiDonasi != 'd') {
-        while (getchar() != '\n');
-        printf("Karakter tidak valid!\n");
-        printf("Masukan karakter yang valid: ");
-        scanf(" %c", &pakaiDonasi);
-        if (pakaiDonasi == 'p' || pakaiDonasi == 'd'){
+    char cek;      
+    
+    while (1) {
+        // handle input enter dan spasi
+        while ((cek = getchar()) == '\n' || cek == ' ') {
+            if (cek == ' ') {
+                while (getchar() != '\n'); 
+            }
+            printf("Tidak valid (tidak boleh spasi/kosong)!\n");
+            printf("Masukkan karakter yang valid: ");
+        }
+
+        ungetc(cek, stdin);
+
+        scanf("%c", &pakaiDonasi);
+
+        // handle dua karakter dan karakter selain p dan d
+
+        char sisa = getchar();
+        if (sisa != '\n') {
+            while (getchar() != '\n'); 
+            printf("Karakter tidak valid!\n");
+            printf("Masukkan karakter yang valid: ");
+            continue;
+        }
+
+        if (pakaiDonasi == 'p' || pakaiDonasi == 'd') {
             return pakaiDonasi;
         }
-    } 
+
+        printf("Karakter tidak valid!\n");
+        printf("Masukkan karakter yang valid: ");
+    }
     
 }
 
 
-void menuKelolaBenang(){
+void menuTambahkanBenangInginDiKelola(){
     int sisa = MAX_DATA - jumlahBenang;
     int banyakBenang;
+    
+    if(jumlahBenang > sisa){
+        printf("Kapasitas penuh");
+        kembaliKeluar();
+    }
     
     printf("Masukkan jumlah benang yang mau dikelola: ");
 
     banyakBenang = inputHandleErrorInt();
+    while (banyakBenang > sisa){
+        printf("Kamu cuman bisa masukin 20 benang\n");
+        printf("Masukkan jumlah benang yang mau dikelola: ");
+        banyakBenang = inputHandleErrorInt();
+    }
 
 
     for(int i = 0; i<banyakBenang;i++){
         int idx = jumlahBenang;
         printf("\n--- Benang ke-%d ---\n", idx + 1);
         printf("Jenis benang: ");
-        getchar();
-        fgets(daftar[idx].jenisBenang,
-        sizeof(daftar[idx].jenisBenang), stdin);
-        daftar[idx].jenisBenang[
-        strcspn(daftar[idx].jenisBenang, "\n") ] = '\0';
+        char jenisBenang[50];
+        while (1) {
+        fgets(daftar[idx].jenisBenang, sizeof(daftar[idx].jenisBenang), stdin);
+        daftar[idx].jenisBenang[strcspn(daftar[idx].jenisBenang, "\n")] = '\0';
+
+        int isKosong = 1;
+        for (int i = 0; daftar[idx].jenisBenang[i] != '\0'; i++) {
+            if (daftar[idx].jenisBenang[i] != ' ' && daftar[idx].jenisBenang[i] != '\t') {
+                isKosong = 0;
+                break;
+            }
+        }
+
+        if (isKosong == 1) {
+            printf("Jenis benang tidak valid (tidak boleh spasi/kosong)!\n");
+            printf("Masukkan jenis benang yang valid: ");
+        } else {
+            break;
+        }
+    }
         printf("Ply: ");
         daftar[idx].ply = inputHandleErrorInt();
         printf("Gram: ");
@@ -130,74 +206,93 @@ void menuKelolaBenang(){
            daftar[i].gram,
            daftar[i].dipakaiDonasikan);
 }
-    sisa -= jumlahBenang;
-    printf("Jumlah benang yang tercatat: %d\n", banyakBenang);
+    sisa -= banyakBenang;
+    printf("\nJumlah benang yang tercatat: %d\n", banyakBenang);
     printf("Sisa slot benang yang dapat dikelola: %d\n", sisa);
     printf("\n=============================================\n");
 
     kembaliKeluar();
 }
 
-int hitungGramDibutuhkan(float gramperbenang, int panjangBenangPola, float gramBenang, int panjangBenang, int gramPola){
-    float meterPola = panjangBenangPola / gramperbenang;
-    float meterBenangku = panjangBenang / gramBenang;
-    return (gramPola * meterPola) / meterBenangku;
+int hitungGramDibutuhkan(int totalGramPola, int gramGulungPola, int meterGulungPola, int gramGulungKu, int meterGulungKu) {
+    float hasil = ((float)totalGramPola * meterGulungPola * gramGulungKu) / (gramGulungPola * meterGulungKu);
+    return (int)(hasil + 0.5); // 0.5 untuk pembulatan terdekat
+    // hasilnya tuh biasanya berupa bilangan koma makanya float
+    // hitungnya pakai rumus perbandingan
 }
 
-int hitungGulungBenang(int gramDibutuhkan, int gramBenangku){
-    return (gramDibutuhkan + 50 -1) / gramBenangku; 
+
+int hitungJumlahGulung(int targetGram, int gramPerGulung) {
+    return (targetGram + gramPerGulung) / gramPerGulung;
+
+    // + gramPerGulung biar nambahin satu gulung benang lagi, jadi waktu ditengah bikin project tidak akan kekurangan benang
 }
 
-void kalkulatorKebutuhanBenang(){
-    char jenisBenang[20];
-    int gramBenang, plyBenang, panjangBenang;
-    int gramPola, plyPola, panjangBenangPola, gramperbenang;
-    int gramDiButuhkan, berapaGulungBenang;
+void hitungKebutuhanBenang() {
+    char jenisCari[50];
+    int totalGramPola, gramGulungPola, meterGulungPola;
+    int plyKu, gramGulungKu, meterGulungKu;
 
-    printf("Jenis benang: ");
-    getchar();
-    fgets(jenisBenang, sizeof(jenisBenang), stdin);
-    jenisBenang[strcspn(jenisBenang, "\n")] = '\0';
-    printf("Ply Pola: ");
-    plyPola = inputHandleErrorInt();
-    printf("Gram Pola: ");
-    gramPola = inputHandleErrorInt(); 
-    printf("Berat/Benang Pola: ");
-    gramperbenang = inputHandleErrorInt(); 
-    printf("Panjang/Benang Pola: ");
-    panjangBenangPola = inputHandleErrorInt();
-    printf("Ply Benang: ");
-    plyBenang = inputHandleErrorInt();
-    printf("Gram Benang: ");
-    gramBenang = inputHandleErrorInt();
-    printf("Panjang Benang: ");
-    panjangBenang =inputHandleErrorInt();
+    printf("\n=== INPUT DATA KEBUTUHAN PROJECT ===\n");
+    printf("Jenis benang yang dipakai : ");
+    while (getchar() != '\n');
+    fgets(jenisCari, sizeof(jenisCari), stdin);
+    jenisCari[strcspn(jenisCari, "\n")] = '\0';
 
-    gramDiButuhkan = hitungGramDibutuhkan(gramperbenang, panjangBenangPola, gramBenang, panjangBenang, gramPola);
-    berapaGulungBenang = hitungGulungBenang(gramDiButuhkan, gramBenang);
+    printf("\n-- Spesifikasi Benang pada Pola: --\n");
+    printf("-- Bisa dilihat dari keterangan yang ada di pola --\n");
+    printf("Total gram dibutuhkan pola (gr) : ");
+    totalGramPola = inputHandleErrorInt();
+    printf("Berat per gulung pola (gr)      : ");
+    gramGulungPola = inputHandleErrorInt();
+    printf("Panjang per gulung pola (m)     : ");
+    meterGulungPola = inputHandleErrorInt();
 
-    int punyaGram = 0;
-    for (int i=0;i<jumlahBenang;i++){
-        if(daftar[i].jenisBenang, jenisBenang && daftar[i].dipakaiDonasikan == 'p' && daftar[i].ply == plyBenang){
-            punyaGram += daftar[i].gram;
-        } 
+    printf("\n-- Spesifikasi Benang Milikmu --\n");
+    printf("-- Bisa dilihat dari kemasan yang ada di benang kamu --\n");
+    printf("Ukuran ply benangmu             : ");
+    plyKu = inputHandleErrorInt();
+    printf("Berat per gulung benangmu (gr)  : ");
+    gramGulungKu = inputHandleErrorInt();
+    printf("Panjang per gulung benangmu (m) : ");
+    meterGulungKu = inputHandleErrorInt();
+
+    int butuhGram   = hitungGramDibutuhkan(totalGramPola, gramGulungPola, meterGulungPola, gramGulungKu, meterGulungKu);
+    int butuhGulung = hitungJumlahGulung(butuhGram, gramGulungKu);
+
+    int stokGram = 0;
+    for (int i = 0; i < jumlahBenang; i++) {
+        if (strcmp(daftar[i].jenisBenang, jenisCari) == 0 && 
+            daftar[i].ply == plyKu && 
+            daftar[i].dipakaiDonasikan == 'p') {
+            stokGram += daftar[i].gram;
+        }
     }
-    
+    int stokGulung = stokGram / gramGulungKu;
 
-    printf("LAPORAN PERHITUNGAN KEBUTUHAN BENANG UNTUK PROJECT SWEATER\n");
-    printf("Perkiraan gram benang yang dibutuhkan: %d gr/benang\nBenang yang ada di box\n", gramDiButuhkan);
-    printf("Perkiraan total benang yang dibutuhkan: %d benang\n", berapaGulungBenang);
-    printf("Gram benang %s %d ply di stash: %d gr\n", jenisBenang, plyBenang, punyaGram);
-    if (punyaGram >= gramDiButuhkan) {
-        printf("Stash cukup! Sisa benang: %d gr\n", punyaGram - gramDiButuhkan);
+    printf("\n=========================================================\n");
+    printf("          LAPORAN KEBUTUHAN BENANG             \n");
+    printf("=========================================================\n");
+    printf("Target Benang        : %s (%d ply)\n", jenisCari, plyKu);
+    printf("---------------------------------------------------------\n");
+    printf("%-28s : %d gr (%d gulung)\n", "Kebutuhan Total Project", butuhGram, butuhGulung);
+    printf("%-28s : %d gr (~%d gulung)\n", "Stok Tersedia di Stash", stokGram, stokGulung);
+    printf("---------------------------------------------------------\n");
+
+    int kurangGram   = butuhGram - stokGram;
+    int kurangGulung = hitungJumlahGulung(kurangGram, gramGulungKu);
+
+    if (stokGram >= butuhGram) {
+        int sisaGram = stokGram - butuhGram;
+        printf("STATUS               : Cukup\n");
+        printf("Keterangan           : Sisa benang setelah project %d gr\n", sisaGram);
     } else {
-        int kurang = gramDiButuhkan - punyaGram;
-        printf("Kurang %d gr, perlu beli sekitar %d gulung\n", kurang, berapaGulungBenang);
+        printf("STATUS               : Kurang\n");
+        printf("Keterangan           : Kekurangan %d gr (perlu beli %d gulung)\n", kurangGram, kurangGulung);
     }
-     printf("\n=============================================\n");
+    printf("=========================================================\n");
 
     kembaliKeluar();
-
 }
 
 void rekomendasiProject(){
@@ -207,7 +302,7 @@ void rekomendasiProject(){
     int kategori = -1;
 
     char daftarBenang[4][15] = {
-        "milkcotton", "akrilik", "wool", "chenile"
+        "milk cotton", "akrilik", "wool", "chenile"
     };
 
     char rekomendasi[4][3][150] = {
@@ -234,9 +329,9 @@ void rekomendasiProject(){
     };
 
     printf("Masukkan jenis benang: ");
-    scanf("%s", jenisBenang);
+    fgets(jenisBenang, sizeof(jenisBenang), stdin);
+    jenisBenang[ strcspn(jenisBenang, "\n") ] = '\0';
 
-    // Mencari jenis benang
     for (int i = 0; i < 4; i++) {
         if (strcmp(jenisBenang, daftarBenang[i]) == 0) {
             indeksBenang = i;
@@ -244,18 +339,26 @@ void rekomendasiProject(){
         }
     }
 
-    if (indeksBenang == -1) {
+    while (indeksBenang == -1) {
         printf("Jenis benang tidak tersedia!\n");
-        return;
+        printf("Masukkan jenis benang: ");
+        fgets(jenisBenang, sizeof(jenisBenang), stdin);
+        jenisBenang[ strcspn(jenisBenang, "\n") ] = '\0';
+        for (int i = 0; i < 4; i++) {
+        if (strcmp(jenisBenang, daftarBenang[i]) == 0) {
+            indeksBenang = i;
+            break;
+            }
+        }
     }
 
     printf("Masukkan gram benang: ");
-    scanf("%d", &gramBenang);
+    gramBenang = inputHandleErrorInt();
 
     // Menentukan kategori gram
     if (gramBenang >= 40 && gramBenang <= 50) {
         kategori = 0;
-    } else if (gramBenang > 51 && gramBenang < 450) {
+    } else if (gramBenang > 50 && gramBenang < 450) {
         kategori = 1;
     } else if (gramBenang >= 450) {
         kategori = 2;
@@ -277,7 +380,7 @@ void rekomendasiProject(){
 }
 
 
-void selecionSortBenang(){
+void selecionSortingPlyBenang(){
     int pilihan;
     if (jumlahBenang == 0) {
         printf("Benang yang dikelola masih kosong.\n");
@@ -291,13 +394,19 @@ void selecionSortBenang(){
                daftar[i].ply);
     }
     printf("Urutkan dari ply terkecil-ply terbesar: (1) \natau ply terbesar-ply terkecil (0): ");
-    scanf("%d", &pilihan);
+
+    pilihan = inputHandleErrorInt();
+    while(pilihan != 1 && pilihan != 0){
+        printf("Masukan angka 1 atau 0: ");
+        pilihan = inputHandleErrorInt();
+
+    }
     if(pilihan == 1){
         for (int i = 0; i < jumlahBenang - 1; i++) {
             int idxMin = i;                         
 
             for (int j = i + 1; j < jumlahBenang; j++) {
-                if (daftar[j].gram < daftar[idxMin].gram) {
+                if (daftar[j].ply < daftar[idxMin].ply) {
                     idxMin = j;                    
             }
         }
@@ -313,18 +422,18 @@ void selecionSortBenang(){
             int idxMax = i;                         
 
             for (int j = i + 1; j < jumlahBenang; j++) {
-                if (daftar[j].gram > daftar[idxMax].gram) {
+                if (daftar[j].ply > daftar[idxMax].ply) {
                     idxMax = j;                    
             }
+        }
 
         if (idxMax != i) {                      
             struct Benang temp = daftar[i];
             daftar[i] = daftar[idxMax];
             daftar[idxMax] = temp;
         }
-        }
     }
-    }
+    } 
     printf("\n%-4s %-12s %-5s\n", "No", "Jenis", "Ply");
     for (int i = 0; i < jumlahBenang; i++) {
         printf("%-4d %-12s %-5d\n",
@@ -354,13 +463,12 @@ void cariJenisBenang() {
         fgets(cari, sizeof(cari), stdin);
         cari[strcspn(cari, "\n")] = '\0';
 
-        printf("\n%-4s %-12s %-5s %-6s %-8s\n", "No", "Jenis", "Ply", "Gram", "Status");
 
         for (int i = 0; i < jumlahBenang; i++) {
             char jenis[50];
             strcpy(jenis, daftar[i].jenisBenang);   
-
             if (strstr(jenis, cari) != NULL) {
+                printf("\n%-4s %-12s %-5s %-6s %-8s\n", "No", "Jenis", "Ply", "Gram", "Status");
                 printf("%-4d %-12s %-5d %-6d %-8s\n",
                     i + 1,
                     daftar[i].jenisBenang,
@@ -387,23 +495,36 @@ int main(){
     while(isRunning){
         tampilkanMenuUtama();
         printf("Pilih menu (1-6): ");
-        scanf("%d", &pilihAngka);
-        
-        while (pilihAngka < 1 || pilihAngka > 6) {
-            while (getchar() != '\n');
+        char cek;
+        while (1) {
+            while ((cek = getchar()) == '\n' || cek == ' ') {
+                if (cek == ' ') {
+                    while (getchar() != '\n'); 
+                }
+                printf("Angka tidak valid (tidak boleh spasi/kosong)!\n");
+                printf("Masukkan angka yang valid (1-6): ");
+            }
+
+            ungetc(cek, stdin); 
+
+            if (scanf("%d", &pilihAngka) == 1 && pilihAngka >= 1 && pilihAngka <= 6) {
+                while (getchar() != '\n'); 
+                break; 
+            }
+
+            while (getchar() != '\n'); 
             printf("Angka tidak valid, masukkan angka 1-6: ");
-            scanf("%d", &pilihAngka);
         }
 
-         switch (pilihAngka) {
-            case 1: menuKelolaBenang(); break;
-            case 2: kalkulatorKebutuhanBenang(); break;
-            case 3: rekomendasiProject(); break;
-            case 4: selecionSortBenang(); break;
-            case 5: cariJenisBenang(); break;
-            case 6: isRunning = false; printf("Kamu keluar dari program"); break;
+             switch (pilihAngka) {
+                case 1: menuTambahkanBenangInginDiKelola(); break;
+                case 2: hitungKebutuhanBenang(); break;
+                case 3: rekomendasiProject(); break;
+                case 4: selecionSortingPlyBenang(); break;
+                case 5: cariJenisBenang(); break;
+                case 6: isRunning = false; printf("Kamu keluar dari program"); break;
+            }
         }
-    }
 
 
 
