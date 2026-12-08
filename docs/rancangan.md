@@ -10,21 +10,21 @@ DEKLARASI
 MULAI
     INPUT pilihAngka
     WHILE TRUE
-        IF pilihAngka = 1 -> menuKelolaYarn()
-        ELSE IF pilihAngka = 2 -> kalkulatorKebutuhanBenang()
+        IF pilihAngka = 1 -> menuTambahkanBenang()
+        ELSE IF pilihAngka = 2 -> hitungKebutuhanBenang()
         ElSE IF pilihAngka = 3 -> rekomendasiProject()
         ELSE IF pilihAngka = 4 -> selecionSortBenang()
         ELSE IF pilihAngka = 5 -> cariJenisBenang()
         ELSE IF pilihAngka = 6 -> WRITE ("Kamu keluar dari program")
         break
         WHILE NOT 1-6
-        print "Angka tidak valid masukan angka 1-5"
+        print "Angka tidak valid masukan angka 1-6"
         END WHILE
         END IF
     END WHILE
 SELESAI
 
-PROGRAM menuKelolaYarn
+PROGRAM menuTambahkanBenang
 DEKLARASI: 
     jumlahBenang: int
     jenisBenang: str, 
@@ -42,8 +42,7 @@ MULAI
     OUTPUT benang
     OUTPUT gram
     OUTPUT ply
-    OUTPUT
-    dipakaiDidonasikan
+    OUTPUT dipakaiDidonasikan
     IF pilihan == 2 THEN
         WRITE ("Anda keluar")
         isRunning = false;
@@ -70,7 +69,7 @@ MULAI
     INPUT plyBenangku
     INPUT gramBenangku
     gramDibutuhkan <-  gramPola x (plyBenangku / plyPola)
-    jumlahGulungBenang <- (gramDibutuhkan / gramBenangku)
+    jumlahGulungBenang <- (gramDibutuhkan / gramBenangku) 
     OUTPUT gramDibutuhkan
     OUPUT jumlahGulungBenang
      IF pilihan == 2 THEN
@@ -136,27 +135,27 @@ DEKLRASI:
 MULAI
     INPUT pilihan
     IF pilihan = 1 \\ urutkan dari ply terkecil THEN
-        FOR i <- 0 TO jumlahPola - 2
+        FOR i <- 0 TO jumlahBenang - 2
             indeksMin <- i
-            FOR j <- i + 1 TO jumlahPola - 1
-                IF pola[j].level < pola[indeksMin].level
+            FOR j <- i + 1 TO jumlahBenang - 1
+                IF benang[j].ply < benang[indeksMin].ply
                     indeksMin <- j
                 END IF
             END FOR
             IF indeksMin != i
-                tukar pola[i] dengan pola[indeksMin]
+                tukar benang[i] dengan benang[indeksMin]
             END IF
         END FOR
-        ELSE IF pilihan = 2 \\ urutkan dari ply terbesar
-            FOR i <- 0 TO jumlahPola - 2
-            indeksMin <- i
-            FOR j <- i + 1 TO jumlahPola - 1
-                IF pola[j].level > pola[indeksMin].level
-                    indeksMin <- j
+        ELSE IF pilihan = 0 \\ urutkan dari ply terbesar
+            FOR i <- 0 TO jumlahBenang - 2
+            indeksMax <- i
+            FOR j <- i + 1 TO jumlahBenang - 1
+                IF benang[j].ply > benang[indeksMax].ply
+                    indeksMax <- j
                 END IF
             END FOR
-            IF indeksMin != i
-                tukar pola[i] dengan pola[indeksMin]
+            IF indeksMax != i
+                tukar benang[i] dengan benang[indeksMax]
             END IF
         END FOR
     END IF
@@ -175,14 +174,14 @@ DEKLARASI:
 MULAI
     INPUT jenisBenang
     jumlahHasil <- 0
-    FOR i <- 0 TO jumlahPola - 1
-        IF pola[i].jenisBenang = jenisBenang
+    FOR i <- 0 TO jumlahBenang - 1
+        IF benang[i].jenisBenang = jenisBenang
             hasil[jumlahHasil] <- pola[i]
             jumlahHasil <- jumlahHasil + 1
         END IF
     END FOR
     IF jumlahHasil = 0
-        OUTPUT "Pola tidak ditemukan"
+        OUTPUT "Benang tidak ditemukan"
     ELSE
         sortingPola(hasil, jumlahHasil)
         OUTPUT hasil
@@ -206,12 +205,17 @@ struct Benang {
 }
 
 ## Daftar Fungsi
-void tampilkanMenuUtama()
-void menuKelolaBenang()
-void kalkulatorKebutuhanBenang()
-void rekomendasiProject()
-void selecionSortBenang()
-void cariJenisBenang()
+void kembaliKeluar(): fungsinya untuk pemilihan user ingin tettap di sistem atau keluar
+int inputHandleErrorInt(): fungsinya untuk meninput dan menghandle error input dengan tipe data integer
+char inputHandleErrorChar() : fungsinya untuk meninput dan menghandle error input dengan tipe data character
+void tampilkanMenuUtama() : fungsinya menampilkan menu utama
+void menuTambahkanBenangInginDiKelola() : fungsinya menambahkan benang ke sistem
+int hitungGramDibutuhkan(float gramperbenang, int panjangBenangPola, float gramBenang, int panjangBenang, int gramPola) : buat mengitung gram yang dibutuhkan untuk project rajut
+int hitungGulungBenang(int gramDibutuhkan, int gramBenangku) : buat mengitung perkiraan beraa gulung benang yang dibutuhkan untuk project rajut
+void hitungkebutuhanBenang() : fungsinya menghitung kebutuhan benang berdasarkan 
+void rekomendasiProject() : fungsinya merekomendsikan project ajut berdasarkan 4 jenis benang
+void selecionSortingPlyBenang() : menyorting ply benang da terkecil-terbesar dan sebaliknya
+void cariJenisBenang() : mencari jenis benang di array of struct
 
 ## Kode Non-Final
 #include <stdio.h>
@@ -232,10 +236,10 @@ struct Benang {
 };
 
 void tampilkanMenuUtama();
-void menuKelolaBenang();
-void kalkulatorKebutuhanBenang();
+void menuTambahkanBenangInginDiKelola();
+void hitungkebutuhanBenang();
 void rekomendasiProject();
-void selecionSortBenang()
+void selecionSortingPlyBenang()
 void cariJenisBenang();
 
 int main() {
@@ -254,7 +258,7 @@ int main() {
 
          switch (pilihAngka) {
             case 1: menuKelolaBenang(); break;
-            case 2: kalkulatorKebutuhanBenang(); break;
+            case 2: kebutuhanBenang(); break;
             case 3: rekomendasiProject(); break;
             case 4: selecionSortBenang(); break;
             case 5: cariJenisBenang(); break;
