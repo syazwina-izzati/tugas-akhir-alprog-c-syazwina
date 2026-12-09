@@ -2,6 +2,16 @@
 
 Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah penjelasan logika matematika di balik rumus konversi silang dan pembulatan pada fungsi perhitungan benang, penyederhanaan ekspresi rumus menjadi satu baris pecahan, serta penyusunan struktur array multidimensi untuk pemetaan ide proyek rajutan berdasarkan jenis dan berat benang; bagian yang terpengaruh adalah rumus perhitungan pada fungsi `hitungGramDibutuhkan()` dan `hitungJumlahGulung()` di Menu 2 serta struktur data dan daftar rekomendasi proyek pada Menu 3; kontribusi saya adalah meninjau ulang serta mengevaluasi rumus yang diberikan dan menngubah rumus sesuai kebutuhan program ini, menolak perubahan tipe data `int` menjadi `float` agar tetap konsisten dengan `struct Benang`, menyesuaikan penamaan variabel dan format string input, serta menambahkan perulangan validasi input pengguna menggunakan `fgets()`; dan cara saya memeriksa hasilnya adalah dengan menguji langsung jalannya program pada Menu 2 menggunakan skenario kelipatan pas maupun berlebih lalu mencocokkannya dengan perhitungan kalkulator manual, serta menguji Menu 3 dengan seluruh kombinasi jenis benang (*milk cotton*, *akrilik*, *wool*, *chenile*) dan rentang berat yang berbeda untuk memastikan keluaran sudah sesuai.
 
+---
+
+## 2 Sumber Belajar
+- Memahami alur kerja algoritma sorting: https://www.w3schools.com/c/c_dsa_sort.php
+- Memahami alur kerja algoritma searching: https://www.w3schools.com/c/c_dsa_search.php
+- Cara membuat pseudocode: https://buildwithangga.com/tips/pseudocode-untuk-pemula-cara-menulis-algoritma-sebelum-coding
+- Memahami Array of Struct: https://youtu.be/Lk-b45vrT8U
+
+
+---
 
 ## 3 Interaksi Paling Berpengaruh
 

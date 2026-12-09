@@ -224,7 +224,7 @@ int hitungGramDibutuhkan(int totalGramPola, int gramGulungPola, int meterGulungP
 int hitungJumlahGulung(int targetGram, int gramPerGulung) {
     return (targetGram + gramPerGulung) / gramPerGulung;
 
-    // + gramPerGulung biar nambahin satu gulung benang lagi, jadi waktu ditengah bikin project tidak akan kekurangan benang
+    // + gramPerGulung biar nambahin satu gulung benang lagi, jadi waktu di tengah bikin project tidak akan kekurangan benang
 }
 
 void hitungKebutuhanBenang() {
@@ -290,7 +290,7 @@ void hitungKebutuhanBenang() {
     printf("=========================================================\n");
     printf("Target Benang        : %s (%d ply)\n", jenisBenang, plyKu);
     printf("---------------------------------------------------------\n");
-    printf("%-28s : %d gr (%d gulung)\n", "Kebutuhan Total Project", butuhGram, butuhGulung);
+    printf("%-28s : %d gr (%d gulung)\n", "Kebutuhan Total Project (Sudah Include +1 Benang Cadangan)", butuhGram, butuhGulung);
     printf("%-28s : %d gr (~%d gulung)\n", "Stok Tersedia di Stash", stokGram, stokGulung);
     printf("---------------------------------------------------------\n");
 
@@ -495,9 +495,8 @@ void cariJenisBenang() {
         }
 
         for (int i = 0; i < jumlahBenang; i++) {
-            char jenis[50];
-            strcpy(jenis, daftar[i].jenisBenang);   
-            if (strstr(jenis, cari) != NULL) {
+           
+            if (strstr(daftar[i].jenisBenang, cari) != NULL) {
                 printf("\n%-4s %-12s %-5s %-6s %-8s\n", "No", "Jenis", "Ply", "Gram", "Status");
                 printf("%-4d %-12s %-5d %-6d %-8s\n",
                     i + 1,
