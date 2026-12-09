@@ -133,7 +133,7 @@ Pilih:
 
 ## Link Video Presentasi
 
-- [https://www.instagram.com/reel/DgunKxdPGb9/?jplx=ZXk1N2ltYzUyczMz]
+- [https://www.instagram.com/reel/Dgu6iIPvIOR/?avpt=N2xjYm1mcnpkeXNh]
 
 ---
 
