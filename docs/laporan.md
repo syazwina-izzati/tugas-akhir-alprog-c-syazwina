@@ -32,11 +32,10 @@ Untuk menjawab permasalahan di atas, dibangun program berbasis bahasa C bernama 
 ### 2.3 Batasan Sistem
 1. **Kapasitas Penyimpanan:** Sistem menggunakan penyimpanan memori sementara (*array* statis) dengan kapasitas maksimal **20 data benang** (`MAX_DATA = 20`) dan bersifat *single-user* (tidak menggunakan basis data eksternal).
 2. **Cakupan Rekomendasi:** Fitur rekomendasi proyek dibatasi hanya untuk **4 jenis benang utama**, yaitu *milk cotton*, *akrilik*, *wool*, dan *chenile*.
-3. **Variabel Kalkulasi Kebutuhan:** Rumus konversi kebutuhan benang berfokus pada rasio berat ($\text{gram}$) dan panjang ($\text{meter}$) per gulung antara pola dan benang pengguna; ukuran *ply* digunakan sebagai filter pencocokan stok, bukan sebagai variabel pengali matematis dalam rumus konversi.
+3. **Variabel Perhitungan Kebutuhan:** Rumus konversi kebutuhan benang berfokus pada rasio berat ($\text{gram}$) dan panjang ($\text{meter}$) per gulung antara pola dan benang pengguna; ukuran *ply* digunakan sebagai filter pencocokan stok, bukan sebagai variabel pengali matematis dalam rumus konversi.
 5. **Data Bersifat Sementara:** Data belum tersimpan secara permanen ke file eksternal (akan kembali ke data awal saat program ditutup).
 6. **Fitur Edit atau Hapus:** Belum menyediakan fitur edit atau hapus data per baris.
 7. **Huruf yang Harus Kecil Semua:** Pencarian pada `cariJenisBenang()` bersifat *case-sensitive* (membedakan huruf besar/kecil).
-8. **Bug pada sistem:** Jika pengguna menginputkan enter dan spasi pada jenis benang di menu 3. Rekomendasi project rajut dan pencarian benang pada 5. Cari Benangku, sistem akan secara langsung berhenti dan tidak dapat bekerja. Sistem ini belum bisa menangani bug ini.
 
 ---
 

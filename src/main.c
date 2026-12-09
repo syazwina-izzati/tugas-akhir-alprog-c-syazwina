@@ -50,7 +50,7 @@ void tampilkanMenuUtama(){
     printf("Ada yang bisa kami bantu?\n");
     printf("==========================================\n");
     printf("1. Tambahkan Benang yang Ingin Di Kelola\n");
-    printf("2. Kebutuhan Benang Projectku\n");
+    printf("2. Hitung Kebutuhan Benang Projectku\n");
     printf("3. Rekomendasi Project Rajut\n");
     printf("4. Sorting Ply Benang\n");
     printf("5. Cari Jenis Benang\n");
@@ -163,7 +163,6 @@ void menuTambahkanBenangInginDiKelola(){
         int idx = jumlahBenang;
         printf("\n--- Benang ke-%d ---\n", idx + 1);
         printf("Jenis benang: ");
-        char jenisBenang[50];
         while (1) {
         fgets(daftar[idx].jenisBenang, sizeof(daftar[idx].jenisBenang), stdin);
         daftar[idx].jenisBenang[strcspn(daftar[idx].jenisBenang, "\n")] = '\0';
@@ -229,15 +228,31 @@ int hitungJumlahGulung(int targetGram, int gramPerGulung) {
 }
 
 void hitungKebutuhanBenang() {
-    char jenisCari[50];
+    char jenisBenang[50];
     int totalGramPola, gramGulungPola, meterGulungPola;
     int plyKu, gramGulungKu, meterGulungKu;
 
     printf("\n=== INPUT DATA KEBUTUHAN PROJECT ===\n");
     printf("Jenis benang yang dipakai : ");
-    while (getchar() != '\n');
-    fgets(jenisCari, sizeof(jenisCari), stdin);
-    jenisCari[strcspn(jenisCari, "\n")] = '\0';
+    while (1) {
+            fgets(jenisBenang, sizeof(jenisBenang), stdin);
+            jenisBenang[strcspn(jenisBenang, "\n")] = '\0';
+
+            int isKosong = 1;
+            for (int i = 0; jenisBenang[i] != '\0'; i++) {
+                if (jenisBenang[i] != ' ' && jenisBenang[i] != '\t') {
+                    isKosong = 0;
+                    break;
+                }
+            }
+
+            if (isKosong == 1) {
+                printf("Jenis benang tidak valid (tidak boleh spasi/kosong)!\n");
+                printf("Masukkan jenis benang: ");
+            } else {
+                break;
+            }
+        }
 
     printf("\n-- Spesifikasi Benang pada Pola: --\n");
     printf("-- Bisa dilihat dari keterangan yang ada di pola --\n");
@@ -262,7 +277,7 @@ void hitungKebutuhanBenang() {
 
     int stokGram = 0;
     for (int i = 0; i < jumlahBenang; i++) {
-        if (strcmp(daftar[i].jenisBenang, jenisCari) == 0 && 
+        if (strcmp(daftar[i].jenisBenang, jenisBenang) == 0 && 
             daftar[i].ply == plyKu && 
             daftar[i].dipakaiDonasikan == 'p') {
             stokGram += daftar[i].gram;
@@ -273,7 +288,7 @@ void hitungKebutuhanBenang() {
     printf("\n=========================================================\n");
     printf("          LAPORAN KEBUTUHAN BENANG             \n");
     printf("=========================================================\n");
-    printf("Target Benang        : %s (%d ply)\n", jenisCari, plyKu);
+    printf("Target Benang        : %s (%d ply)\n", jenisBenang, plyKu);
     printf("---------------------------------------------------------\n");
     printf("%-28s : %d gr (%d gulung)\n", "Kebutuhan Total Project", butuhGram, butuhGulung);
     printf("%-28s : %d gr (~%d gulung)\n", "Stok Tersedia di Stash", stokGram, stokGulung);
@@ -393,11 +408,11 @@ void selecionSortingPlyBenang(){
                daftar[i].jenisBenang,
                daftar[i].ply);
     }
-    printf("Urutkan dari ply terkecil-ply terbesar: (1) \natau ply terbesar-ply terkecil (0): ");
+    printf("Urutkan dari ply terkecil-ply terbesar: (1) \natau ply terbesar-ply terkecil (2): ");
 
     pilihan = inputHandleErrorInt();
-    while(pilihan != 1 && pilihan != 0){
-        printf("Masukan angka 1 atau 0: ");
+    while(pilihan != 1 && pilihan != 2){
+        printf("Masukan angka 1 atau 2: ");
         pilihan = inputHandleErrorInt();
 
     }
@@ -417,7 +432,7 @@ void selecionSortingPlyBenang(){
             daftar[idxMin] = temp;
         }
     } 
-    }else if (pilihan == 0){
+    }else if (pilihan == 2){
         for (int i = 0; i < jumlahBenang - 1; i++) {
             int idxMax = i;                         
 
@@ -458,11 +473,26 @@ void cariJenisBenang() {
         kembaliKeluar();
     
     } else {
-        printf("Masukkan jenis benang yang dicari: ");
-        getchar();
-        fgets(cari, sizeof(cari), stdin);
-        cari[strcspn(cari, "\n")] = '\0';
+        printf("Masukan Jenis Benang yang Ingin Dicari: ");
+       while (1) {
+            fgets(cari, sizeof(cari), stdin);
+            cari[strcspn(cari, "\n")] = '\0';
 
+            int isKosong = 1;
+            for (int i = 0; cari[i] != '\0'; i++) {
+                if (cari[i] != ' ' && cari[i] != '\t') {
+                    isKosong = 0;
+                    break;
+                }
+            }
+
+            if (isKosong == 1) {
+                printf("Jenis benang tidak valid (tidak boleh spasi/kosong)!\n");
+                printf("Masukkan jenis benang yang dicari: ");
+            } else {
+                break;
+            }
+        }
 
         for (int i = 0; i < jumlahBenang; i++) {
             char jenis[50];

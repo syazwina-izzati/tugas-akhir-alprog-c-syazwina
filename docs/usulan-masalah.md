@@ -25,7 +25,6 @@ Batasan dalam sistem ini:
 5. Data belum tersimpan secara permanen ke file eksternal (akan kembali ke data awal saat program ditutup).
 6. Belum menyediakan fitur edit atau hapus data per baris.
 7. Pencarian pada `cariJenisBenang()` bersifat *case-sensitive* (membedakan huruf besar/kecil).
-8. Jika pengguna menginputkan enter dan spasi pada jenis benang di menu 3. Rekomendasi project rajut dan pencarian benang pada 5. Cari Benangku, sistem akan secara langsung berhenti dan tidak dapat bekerja. Sistem ini belum bisa menangani bug ini.
 
 ## Rencana Data
 Rencana data di program ini, calon pengguna pertama-tama menginputkan data contoh awal, jumlah benang yang ingin di kelola, jenis benang, ply benang, gram/benang, lalu calon pengguna memutuskan apakah benang tersebut mau dipakai atau di donasikan. Setelah itu, pengguna menginputkan sebuah data gram yang dibutuhkan, ply, gram/benang, panjang/benang yang diambil dari suatu pola rajut untuk menghitung kebutuhan benang berdasarkan panjang/benang dan gram/benang yang perajut punya. Data ini disimpan di array berbentuk struct berkapasitas 20 data
