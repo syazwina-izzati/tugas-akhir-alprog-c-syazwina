@@ -1,0 +1,89 @@
+========================================================================
+CONTOH INPUT PERHITUNGAN KEBUTUHAN BENANG (MENU 2 - STASHYARN)
+========================================================================
+Catatan: Skenario di bawah menggunakan 6 data stok awal di dalam program:
+- milk cotton (5 ply, 100 gr, dipakai)
+- akrilik     (3 ply, 250 gr, dipakai)
+- wool        (8 ply, 150 gr, donasi)
+- chenile     (6 ply, 300 gr, dipakai)
+- milk cotton (4 ply, 40 gr, dipakai)
+- wool        (2 ply, 200 gr, donasi)
+
+------------------------------------------------------------------------
+DATA CONTOH 1: milk cotton (5 ply) -> Hasil: Cukup Pas
+------------------------------------------------------------------------
+Jenis benang yang dipakai     : milk cotton
+Total gram dibutuhkan pola    : 100
+Berat per gulung pola (gr)    : 50
+Panjang per gulung pola (m)   : 100
+Ukuran ply benangmu           : 5
+Berat per gulung benangmu (gr): 50
+Panjang per gulung benangmu(m): 100
+
+-> Hasil: Butuh 100 gr | Stok 100 gr | Status: Cukup (Sisa 0 gr)
+
+------------------------------------------------------------------------
+DATA CONTOH 2: akrilik (3 ply) -> Hasil: Kurang
+------------------------------------------------------------------------
+Jenis benang yang dipakai     : akrilik
+Total gram dibutuhkan pola    : 300
+Berat per gulung pola (gr)    : 50
+Panjang per gulung pola (m)   : 120
+Ukuran ply benangmu           : 3
+Berat per gulung benangmu (gr): 100
+Panjang per gulung benangmu(m): 200
+
+-> Hasil: Butuh 360 gr | Stok 250 gr | Status: Kurang 110 gr
+
+------------------------------------------------------------------------
+DATA CONTOH 3: wool (8 ply) -> Hasil: Kurang (Status Donasi)
+------------------------------------------------------------------------
+Jenis benang yang dipakai     : wool
+Total gram dibutuhkan pola    : 100
+Berat per gulung pola (gr)    : 50
+Panjang per gulung pola (m)   : 80
+Ukuran ply benangmu           : 8
+Berat per gulung benangmu (gr): 50
+Panjang per gulung benangmu(m): 80
+
+-> Hasil: Butuh 100 gr | Stok 0 gr (karena status 'd') | Status: Kurang 100 gr
+
+------------------------------------------------------------------------
+DATA CONTOH 4: chenile (6 ply) -> Hasil: Cukup & Bersisa
+------------------------------------------------------------------------
+Jenis benang yang dipakai     : chenile
+Total gram dibutuhkan pola    : 180
+Berat per gulung pola (gr)    : 60
+Panjang per gulung pola (m)   : 100
+Ukuran ply benangmu           : 6
+Berat per gulung benangmu (gr): 100
+Panjang per gulung benangmu(m): 150
+
+-> Hasil: Butuh 200 gr | Stok 300 gr | Status: Cukup (Sisa 100 gr)
+
+------------------------------------------------------------------------
+DATA CONTOH 5: milk cotton (4 ply) -> Hasil: Kurang
+------------------------------------------------------------------------
+Jenis benang yang dipakai     : milk cotton
+Total gram dibutuhkan pola    : 80
+Berat per gulung pola (gr)    : 40
+Panjang per gulung pola (m)   : 100
+Ukuran ply benangmu           : 4
+Berat per gulung benangmu (gr): 40
+Panjang per gulung benangmu(m): 100
+
+-> Hasil: Butuh 80 gr | Stok 40 gr | Status: Kurang 40 gr
+
+------------------------------------------------------------------------
+DATA CONTOH 6: wool (2 ply) -> Hasil: Kurang (Status Donasi)
+------------------------------------------------------------------------
+Jenis benang yang dipakai     : wool
+Total gram dibutuhkan pola    : 150
+Berat per gulung pola (gr)    : 50
+Panjang per gulung pola (m)   : 100
+Ukuran ply benangmu           : 2
+Berat per gulung benangmu (gr): 50
+Panjang per gulung benangmu(m): 125
+
+-> Hasil: Butuh 120 gr | Stok 0 gr (karena status 'd') | Status: Kurang 120 gr
+========================================================================
